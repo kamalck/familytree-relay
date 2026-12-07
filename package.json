@@ -1,0 +1,12 @@
+{
+  "name": "familytree-relay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker that lets Family Tree phones share one tree without a server. It only ever stores encrypted data.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "dev:local": "node src/dev-server.js",
+    "deploy": "npx wrangler deploy"
+  }
+}

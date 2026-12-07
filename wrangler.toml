@@ -1,0 +1,18 @@
+# Family Tree relay. Deploy with:  cd relay && npx wrangler deploy
+# (see relay/README.md for the Cloudflare steps). Free plan is enough.
+name = "familytree-relay"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+
+[[durable_objects.bindings]]
+name = "SPACES"
+class_name = "Space"
+
+# One SQLite-backed Durable Object per family space (this is what the free plan supports).
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Space"]
+
+[vars]
+# Largest amount of (encrypted) data one family space may store, in bytes.
+MAX_SPACE_BYTES = "268435456"
